@@ -26,16 +26,51 @@
             <label>Street Address <input name="street" required /></label>
             <label>City <input name="city" required /></label>
             <label>State <input name="state" required /></label>
-            <label>Zip Code <input id="zip" name="zip" required /></label>
+            <label
+              >Zip Code
+              <input
+                id="zip"
+                name="zip"
+                required
+                pattern="[0-9]{5}"
+                maxlength="5"
+                inputmode="numeric"
+                autocomplete="postal-code"
+            /></label>
           </fieldset>
 
           <fieldset>
             <legend>Payment</legend>
-            <label>Card Number <input name="cardNumber" required /></label>
             <label
-              >Expiration (MM/YY) <input name="expiration" required
+              >Card Number
+              <input
+                name="cardNumber"
+                required
+                pattern="[0-9]{16}"
+                maxlength="16"
+                inputmode="numeric"
+                autocomplete="cc-number"
             /></label>
-            <label>Security Code <input name="code" required /></label>
+            <label
+              >Expiration (MM/YY)
+              <input
+                name="expiration"
+                required
+                pattern="(0[1-9]|1[0-2])/[0-9]{2}"
+                placeholder="MM/YY"
+                maxlength="5"
+                autocomplete="cc-exp"
+            /></label>
+            <label
+              >Security Code
+              <input
+                name="code"
+                required
+                pattern="[0-9]{3,4}"
+                maxlength="4"
+                inputmode="numeric"
+                autocomplete="cc-csc"
+            /></label>
           </fieldset>
 
           <section class="order-summary">
