@@ -1,25 +1,25 @@
-import { getLocalStorage, loadHeaderFooter } from './utils.mjs';
+import { getLocalStorage, loadHeaderFooter } from "./utils.mjs";
 
 loadHeaderFooter();
 
 function renderCartContents() {
-  const cartItems = getLocalStorage('so-cart') || [];
-  const cartFooter = document.querySelector('.cart-footer');
+  const cartItems = getLocalStorage("so-cart") || [];
+  const cartFooter = document.querySelector(".cart-footer");
 
   if (cartItems.length === 0) {
-    document.querySelector('.product-list').innerHTML =
-      '<li>Your cart is empty.</li>';
-    cartFooter.classList.add('hide');
+    document.querySelector(".product-list").innerHTML =
+      "<li>Your cart is empty.</li>";
+    cartFooter.classList.add("hide");
     return;
   }
 
   const htmlItems = cartItems.map((item) => cartItemTemplate(item));
-  document.querySelector('.product-list').innerHTML = htmlItems.join('');
+  document.querySelector(".product-list").innerHTML = htmlItems.join("");
 
   const total = cartItems.reduce((sum, item) => sum + item.FinalPrice, 0);
-  document.querySelector('.cart-total').textContent =
+  document.querySelector(".cart-total").textContent =
     `Total: $${total.toFixed(2)}`;
-  cartFooter.classList.remove('hide');
+  cartFooter.classList.remove("hide");
 }
 
 function cartItemTemplate(item) {
@@ -33,7 +33,7 @@ function cartItemTemplate(item) {
   <a href='#'>
     <h2 class='card__name'>${item.Name}</h2>
   </a>
-  <p class='cart-card__color'>${item.Colors?.[0]?.ColorName ?? ''}</p>
+  <p class='cart-card__color'>${item.Colors?.[0]?.ColorName ?? ""}</p>
   <p class='cart-card__quantity'>qty: 1</p>
   <p class='cart-card__price'>$${item.FinalPrice}</p>
 </li>`;
