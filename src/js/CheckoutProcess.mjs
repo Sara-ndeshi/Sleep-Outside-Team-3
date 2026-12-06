@@ -1,4 +1,4 @@
-import { getLocalStorage } from './utils.mjs';
+import { getLocalStorage, alertMessage, removeAllAlerts } from './utils.mjs';
 import ExternalServices from './ExternalServices.mjs';
 
 const services = new ExternalServices();
@@ -63,7 +63,7 @@ export default class CheckoutProcess {
       `$${this.orderTotal.toFixed(2)}`;
   }
 
-  async checkout(form) {
+    async checkout(form) {
     this.calculateOrderTotal();
     const order = formDataToJSON(form);
     order.orderDate = new Date().toISOString();
@@ -71,6 +71,19 @@ export default class CheckoutProcess {
     order.tax = this.tax.toFixed(2);
     order.shipping = this.shipping;
     order.items = packageItems(this.list);
-    return services.checkout(order);
+
+    try {
+      await services.checkout(order);
+      localStorage.removeItem(this.key);
+      window.location.assign('/checkout/success.html');
+    } catch (err) {
+      removeAllAlerts();
+      const details = err.message;
+      if (details && typeof details === 'object') {
+        Object.values(details).forEach((msg) => alertMessage(msg));
+      } else {
+        alertMessage(details || 'Something went wrong. Please try again.');
+      }
+    }
   }
 }

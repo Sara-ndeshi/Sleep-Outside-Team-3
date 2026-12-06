@@ -17,5 +17,4 @@ document
   .addEventListener("submit", async (event) => {
     event.preventDefault();
     const response = await checkout.checkout(event.target);
-    console.log(response);
   });
