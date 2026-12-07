@@ -340,3 +340,22 @@ footer {
   cursor: pointer;
   font-weight: bold;
 }
+
+.cart a {
+  position: relative;
+  display: inline-block;
+}
+
+.cart-count {
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  min-width: 1.3em;
+  padding: 0 0.3em;
+  border-radius: 50%;
+  background: #f0a868;
+  color: #000;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-align: center;
+}

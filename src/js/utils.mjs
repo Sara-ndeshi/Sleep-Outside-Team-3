@@ -69,7 +69,7 @@ export async function loadHeaderFooter() {
   const headerElement = document.querySelector('#main-header');
   const footerElement = document.querySelector('#main-footer');
 
-  renderWithTemplate(headerTemplate, headerElement);
+  renderWithTemplate(headerTemplate, headerElement, null, updateCartCount);
   renderWithTemplate(footerTemplate, footerElement);
 }
 
@@ -97,4 +97,20 @@ export function alertMessage(message, scroll = true) {
 
 export function removeAllAlerts() {
   document.querySelectorAll('.alert').forEach((alert) => alert.remove());
+}
+
+export function updateCartCount() {
+  const cartItems = getLocalStorage('so-cart') || [];
+  const cartLink = document.querySelector('.cart a');
+  if (!cartLink) return;
+
+  let badge = cartLink.querySelector('.cart-count');
+  if (!badge) {
+    badge = document.createElement('sup');
+    badge.className = 'cart-count';
+    cartLink.appendChild(badge);
+  }
+
+  badge.textContent = cartItems.length;
+  badge.hidden = cartItems.length === 0;
 }
